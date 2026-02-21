@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdVerify - Organization Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --neon-gold: #FFD700;
+            --tech-blue: #00BFFF;
+            --verified-green: #28a745;
+            --pending-yellow: #ffc107;
+            --rejected-red: #dc3545;
+            --bs-body-bg: #1c2333;
+            --bs-body-color: #e0e0e0;
+            --bs-border-color: #333;
+        }
+        [data-bs-theme="light"] {
+            --bs-body-bg: #f0f2f5;
+            --bs-body-color: #212529;
+            --bs-border-color: #dee2e6;
+        }
+        body { transition: background-color 0.3s ease; }
+        .card { 
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bs-border-color);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        [data-bs-theme="light"] .card { background-color: #ffffff; }
+        .stat-card i { font-size: 2rem; }
+        .stat-card .display-4 { font-weight: bold; }
+        .upload-drop-zone {
+            border: 2px dashed var(--tech-blue);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            background-color: rgba(0, 191, 255, 0.1);
+        }
+        .upload-drop-zone:hover { background-color: rgba(0, 191, 255, 0.2); }
+        .btn-brand { background-color: var(--tech-blue); color: white; border: none; font-weight: bold; }
+        .edverify-stamp {
+            border: 3px solid var(--verified-green);
+            color: var(--verified-green);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(26, 34, 56, 0.85) !important;
+            backdrop-filter: blur(10px);
+            height: 80px; /* Increase height */
+            display: flex;
+            align-items: center; /* Vertically center content */
+            padding: 0 2rem; /* Optional: horizontal spacing */
+        }
+        .navbar .nav-link {
+            transition: color 0.2s ease;
+            font-size: 1.1rem; /* Optional: control link size */
+            padding: 0.5rem 1rem; /* Optional: spacing inside links */
+        }
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: var(--neon-gold) !important;
+        }
+        .generated-badge {
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 20px;
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 600px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.generated-badge img {
+    height: 60px;
+    margin-right: 15px;
+}
+
+.badge-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.badge-header h5 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.badge-meta p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+}
+
+.badge-meta p small {
+    color: #555;
+}
+.btn-gold {
+    background-color: #bf971f;  /* Gold */
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+.btn-gold:hover {
+    background-color: #e6be00;
+    color: white;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-building"></i> EdVerify for Organizations</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="nav.html#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#how-it-works">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#explore">Explore Claims</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center">
+            <div class="form-check form-switch ms-auto me-3">
+                <input class="form-check-input" type="checkbox" id="theme-toggle">
+                <label class="form-check-label" for="theme-toggle"><i class="fas fa-sun"></i> / <i class="fas fa-moon"></i></label>
+            </div>
+            <a href="#" class="nav-link text-white me-3"><i class="fas fa-bell"></i> <span class="badge bg-danger">2</span></a>
+        </div>
+            </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">YourCorp Inc. Dashboard</h2>
+        
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card p-3 text-center">
+                    <i class="fas fa-check-circle mb-2" style="color:var(--verified-green);"></i>
+                    <h5 class="card-title">Verified Collaborations</h5>
+                    <p class="display-4">12</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3 text-center">
+                    <i class="fas fa-hourglass-half mb-2" style="color:var(--pending-yellow);"></i>
+                    <h5 class="card-title">Pending Verifications</h5>
+                    <p class="display-4">3</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3 text-center">
+                    <i class="fas fa-times-circle mb-2" style="color:var(--rejected-red);"></i>
+                    <h5 class="card-title">Rejected Submissions</h5>
+                    <p class="display-4">1</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3 text-center">
+                    <i class="fas fa-search-location mb-2" style="color:var(--tech-blue);"></i>
+                    <h5 class="card-title">Trust Score Queries (30d)</h5>
+                    <p class="display-4">1,402</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="card p-4">
+                    <h4 class="mb-3">Submit New Partnership for Verification</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label for="partnerName" class="form-label">Partner Company/Institute Name</label>
+                            <input type="text" class="form-control" id="partnerName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="partnershipType" class="form-label">Type of Partnership</label>
+                            <select class="form-select" id="partnershipType">
+                                <option>Internship</option>
+                                <option>Certification Program</option>
+                                <option>Joint Research</option>
+                            </select>
+                        </div>
+                         <div class="mb-3">
+                            <label class="form-label">Upload MoU/Proof Document</label>
+                            <div class="upload-drop-zone">
+                                <i class="fas fa-file-upload fa-2x"></i>
+                                <p class="mt-2 mb-0">Drag & Drop PDF/DOCX here or click to browse</p>
+                            </div>
+                         </div>
+                         <div class="form-check mb-3">
+                           <input class="form-check-input" type="checkbox" value="" id="digitalSign">
+                           <label class="form-check-label" for="digitalSign">
+                             Digitally Sign using Aadhaar eSign / DSC
+                           </label>
+                         </div>
+                        <button type="submit" class="btn btn-brand w-100"><i class="fas fa-stamp"></i> Get EdVerify Stamp</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card p-4">
+                    <h4 class="mb-3">Manage Submitted Partnerships</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr><th>Partner</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Microsoft</td>
+                                    <td>Internship</td>
+                                    <td><span class="badge" style="background-color: var(--verified-green);">Verified</span></td>
+                                    <td><button class="btn btn-sm btn-outline-light">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>DataCamp</td>
+                                    <td>Certification</td>
+                                    <td><span class="badge" style="background-color: var(--pending-yellow); color: #000;">Pending</span></td>
+                                    <td><button class="btn btn-sm btn-outline-light">View</button></td>
+                                </tr>
+                                 <tr>
+                                    <td>NewbieTech</td>
+                                    <td>Internship</td>
+                                    <td><span class="badge" style="background-color: var(--rejected-red);">Rejected</span> <i class="fas fa-exclamation-circle" title="Student flagged suspicious version"></i></td>
+                                    <td><button class="btn btn-sm btn-outline-warning">Reply to Query</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h4 class="mb-3"><i class="fas fa-medal me-2" style="color: var(--neon-gold);"></i>Reputation Tools</h4>
+                    <p>Add a "Verified by EdVerify" badge to your website to build trust.</p>
+                    
+                    <h5 class="mt-2">Generate Your Badge</h5>
+<button class="btn btn-outline-info mb-3" onclick="generateDetailedBadge()">Generate Partner Badge</button>
+
+<div id="badge-gallery" class="d-flex flex-column gap-4"></div>
+
+
+                    
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h4 class="mb-3">Preview Your EdVerify Stamp</h4>
+                    <div class="edverify-stamp">
+                        <h5>VERIFIED PARTNERSHIP</h5>
+                        <p class="mb-0"><strong>YourCorp Inc. & Microsoft</strong></p>
+                        <small>Verification ID: EV-8A9B2C4D5E</small>
+                    </div>
+                    <hr>
+                    <h4 class="mt-2"><i class="fas fa-shield-alt me-2"></i>Compliance</h4>
+                     <ul class="list-unstyled">
+                        <li><a href="#">Upload Legal/Privacy Policy</a></li>
+                        <li><a href="#">Data Privacy Agreement</a></li>
+                     </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="text-muted"><small>Track submission status on the go with our mobile app.</small></p>
+    </footer>
+
+    <script>
+        // JS for Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+        });
+        function generateDetailedBadge() {
+    const gallery = document.getElementById('badge-gallery');
+    
+    const date = new Date();
+    const issueDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    const id = 'EV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+
+    const badgeHTML = `
+    <div class="generated-badge">
+        <div class="badge-header">
+            <img src="badge.png" alt="EdVerify Badge">
+            <div>
+                <h5>EdVerify Partnership Verified</h5>
+                <p><small>Issued by <strong>EdVerify Trust Network</strong></small></p>
+            </div>
+        </div>
+        <div class="badge-meta">
+            <p><strong>Partner:</strong> YourCorp Inc. + Microsoft</p>
+            <p><strong>Issued On:</strong> ${issueDate}</p>
+            <p><strong>Credential ID:</strong> ${id}</p>
+            <p><strong>Valid Until:</strong> This credential does not expire</p>
+        </div>
+        <div class="text-end mt-3">
+    <button class="btn btn-sm btn-gold">
+        <i class="fas fa-share-alt"></i> Share Badge
+    </button>
+</div>
+
+    </div>
+    `;
+
+    gallery.innerHTML += badgeHTML;
+}
+
+       
+
+
+    </script>
+</body>
+</html>

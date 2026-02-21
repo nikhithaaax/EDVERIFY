@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdVerify - Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://unpkg.com/vis-network/styles/vis-network.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <style>
+        :root {
+            --neon-gold: #FFD700;
+            --tech-blue: #00BFFF;
+            --verified-green: #28a745;
+            --pending-yellow: #ffc107;
+            --fake-red: #dc3545;
+            --bs-body-bg: #1a1a2e;
+            --bs-body-color: #e0e0e0;
+            --bs-border-color: #333;
+        }
+        [data-bs-theme="light"] {
+            --bs-body-bg: #f8f9fa;
+            --bs-body-color: #212529;
+            --bs-border-color: #dee2e6;
+        }
+        body { transition: background-color 0.3s ease; }
+        .card { 
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bs-border-color);
+            border-radius: 15px; /* Curved edges */
+            backdrop-filter: blur(10px);
+        }
+        [data-bs-theme="light"] .card { background-color: #ffffff; }
+        .form-control-floating {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .form-control-floating .form-control {
+            height: 58px;
+            padding-left: 15px;
+        }
+        .trust-meter {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease-in-out;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--neon-gold);
+    background: conic-gradient(var(--verified-green) 0%, #343a40 0%);
+}
+
+        .badge { font-size: 1rem; padding: 0.5em 0.75em; }
+        .badge-verified { background-color: var(--verified-green); }
+        .badge-pending { background-color: var(--pending-yellow); color: #000 !important; }
+        .badge-fake { background-color: var(--fake-red); }
+        .btn-gold { background-color: var(--neon-gold); color: #000; border: none; font-weight: bold; }
+        .tooltip-custom {
+            position: relative; display: inline-block; cursor: pointer;
+        }
+        .tooltip-custom .tooltiptext {
+            visibility: hidden; width: 220px; background-color: #555; color: #fff;
+            text-align: center; border-radius: 6px; padding: 5px; position: absolute;
+            z-index: 1; bottom: 125%; left: 50%; margin-left: -110px; opacity: 0; transition: opacity 0.3s;
+        }
+        .tooltip-custom:hover .tooltiptext { visibility: visible; opacity: 1; }
+        #network-graph { height: 400px; background-color: rgba(0,0,0,0.2); border-radius: 10px; }
+        .decision-assistant-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 60px; height: 60px; border-radius: 50%;
+            background-color: var(--tech-blue); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .btn-ai-summary {
+    border: 1px solid var(--tech-blue);
+    color: var(--tech-blue);
+}
+[data-bs-theme="light"] .btn-ai-summary {
+    background-color: #f8f9fa;
+}
+[data-bs-theme="dark"] .btn-ai-summary {
+    background-color: transparent;
+}
+.btn-ai-summary:hover {
+    background-color: var(--tech-blue);
+    color: #fff;
+}
+/* --- Navbar --- */
+        .navbar {
+            background-color: rgba(26, 34, 56, 0.85) !important;
+            backdrop-filter: blur(10px);
+            height: 80px; /* Increase height */
+            display: flex;
+            align-items: center; /* Vertically center content */
+            padding: 0 2rem; /* Optional: horizontal spacing */
+        }
+        .navbar .nav-link {
+            transition: color 0.2s ease;
+            font-size: 1.1rem; /* Optional: control link size */
+            padding: 0.5rem 1rem; /* Optional: spacing inside links */
+        }
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: var(--neon-gold) !important;
+        }
+
+</style>
+</head>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const container = document.getElementById("network-graph");
+
+        // Example data
+        const nodes = new vis.DataSet([
+            { id: 1, label: 'Google' },
+            { id: 2, label: 'IIT Bombay' },
+            { id: 3, label: 'Microsoft' }
+        ]);
+
+        const edges = new vis.DataSet([
+            { from: 1, to: 2, label: "Internship" },
+            { from: 1, to: 3, label: "MoU" },
+        ]);
+
+        const data = {
+            nodes: nodes,
+            edges: edges
+        };
+
+        const options = {
+            nodes: {
+                shape: "dot",
+                size: 20,
+                font: {
+                    size: 16,
+                    color: "#ffffff"
+                },
+                borderWidth: 2
+            },
+            edges: {
+                arrows: 'to',
+                font: { align: 'middle', color: '#000000' },
+                color: { color: '#00BFFF' }
+            },
+            physics: {
+                stabilization: true
+            }
+        };
+
+        new vis.Network(container, data, options);
+    });
+</script>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+             <a class="navbar-brand" href="index.html"><i class="fas fa-shield-alt me-2"></i>EdVerify</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="nav.html#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#how-it-works">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#explore">Explore Claims</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="nav.html#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center">
+            <div class="form-check form-switch ms-auto me-3">
+                <input class="form-check-input" type="checkbox" id="theme-toggle">
+                <label class="form-check-label" for="theme-toggle"><i class="fas fa-sun"></i> / <i class="fas fa-moon"></i></label>
+            </div>
+            </div>
+            <span class="navbar-text me-3">
+                <i class="fas fa-medal" style="color: var(--neon-gold);"></i> Trust Detective 🏅
+            </span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card p-4 mb-4">
+    <h2 class="mb-3">Verify a Collaboration Claim</h2>
+    
+    <div class="form-control-floating">
+        <div class="mb-3">
+            <label for="companyA" class="form-label">Company/Institute 1</label>
+            <input type="text" id="companyA" class="form-control" placeholder="e.g., Google, Microsoft">
+        </div>
+        <div class="mb-3">
+            <label for="companyB" class="form-label">Company/Institute 2</label>
+            <input type="text" id="companyB" class="form-control" placeholder="e.g., Wipro, SAP">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-2 mb-3">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claimType" id="internship" checked>
+            <label class="form-check-label" for="internship">Internship</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claimType" id="course">
+            <label class="form-check-label" for="course">Course</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claimType" id="certificate">
+            <label class="form-check-label" for="certificate">Certificate</label>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <button id="verifyBtn" class="btn btn-gold px-5"><i class="fas fa-search me-2"></i>VERIFY</button>
+    </div>
+</div>
+
+
+        <div id="results-section" class="mt-5">
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">Trust Score</h4>
+                    <div class="trust-meter mx-auto"></div>
+                </div>
+                <div class="col-md-8">
+                    <h4 class="mb-3">Verification Status</h4>
+                    <div class="card p-3">
+                        <h2 id="verificationStatus"><span class="badge badge-verified"></span></h2>
+
+                        <hr>
+                        <h4>Proofs & Insights</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#" class="btn btn-outline-primary w-100 text-start"><i class="fas fa-file-pdf me-2"></i> View Uploaded MoU Document</a></li>
+                            <li class="mb-2"><a href="#" class="btn btn-outline-info w-100 text-start"><i class="fas fa-link me-2"></i> Source: Microsoft Partner Directory</a></li>
+                            <a href="#" class="btn btn-outline-secondary w-100 text-start"><i class="fas fa-robot me-2"></i> View AI-Generated MoU Summary</a>
+
+                        </ul>
+                        <div class="mt-2">
+                            <div class="tooltip-custom">
+                                <strong style="color:var(--tech-blue);"><i class="fas fa-info-circle"></i> Why this score?</strong>
+                                <span class="tooltiptext">Score based on: MoU validity (40%), public partner directory listing (30%), claim history (20%), and AI-cross-verification (10%).</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="card p-3 mt-4">
+                <h4 class="mb-3">Collaboration Network</h4>
+                <div id="network-graph">
+                    
+                </div>
+            </div>
+
+            <div class="row g-4 mt-3">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5 class="d-flex justify-content-between align-items-center">
+    <button class="btn btn-link text-start p-0" type="button" data-bs-toggle="collapse" data-bs-target="#verifiedClaimsCollapse" aria-expanded="false" aria-controls="verifiedClaimsCollapse">
+
+        <i class="fas fa-chart-bar me-2"></i>Top 10 Most Verified Claims
+    </button>
+    <i class="fas fa-caret-down"></i>
+</h5>
+
+                        </div>
+                </div>
+                <div class="collapse mt-2" id="verifiedClaimsCollapse">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item bg-transparent">Google & IIT Bombay <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Microsoft & NIT Trichy <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">AWS & BITS Pilani <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">IBM & VIT Chennai <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Meta & IIIT Hyderabad <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Google & SRM University <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Oracle & Manipal Institute <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Accenture & PES University <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">Adobe & Amrita University <span class="badge badge-verified float-end">Verified</span></li>
+        <li class="list-group-item bg-transparent">TCS & Anna University <span class="badge badge-verified float-end">Verified</span></li>
+    </ul>
+</div>
+
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5><i class="fas fa-map me-2"></i>Fake Claims by Sector</h5>
+                        </div>
+                </div>
+            </div>
+
+            <div class="card p-3 mt-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">Found a suspicious claim?</h5>
+                        <small>Help the community by reporting unverified collaborations.</small>
+                    </div>
+                    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reportModal">
+    <i class="fas fa-flag me-2"></i> Report Suspicious Claim
+</button>
+
+                </div>
+            </div>
+             <div class="row g-4 mt-3">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5><i class="fas fa-history me-2"></i>Your Search History</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent">Google & Coursera <span class="badge badge-verified float-end">Verified</span></li>
+                            <li class="list-group-item bg-transparent">EdutechX & FakeCo <span class="badge badge-fake float-end">Fake</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3 text-center">
+                         <h5><i class="fas fa-bell me-2"></i>Stay Updated</h5>
+                         <p>Get email alerts for new, verified internship opportunities.</p>
+                         <button class="btn btn-gold">Subscribe for Alerts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Report Suspicious Claim Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reportModalLabel"><i class="fas fa-flag me-2"></i>Report Suspicious Claim</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="reportForm">
+          <div class="mb-3">
+            <label for="company1" class="form-label">Company / Institute 1</label>
+            <input type="text" class="form-control" id="company1" placeholder="e.g., EdutechX" required>
+          </div>
+          <div class="mb-3">
+            <label for="company2" class="form-label">Company / Institute 2</label>
+            <input type="text" class="form-control" id="company2" placeholder="e.g., Microsoft" required>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Why do you suspect this claim?</label>
+            <textarea class="form-control" id="description" rows="4" placeholder="Write your reasoning or details here..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="proof" class="form-label">Upload Proof (PDF, Image, etc.)</label>
+            <input type="file" class="form-control" id="proof" accept=".pdf,.png,.jpg,.jpeg,.docx">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" form="reportForm" class="btn btn-danger"><i class="fas fa-paper-plane me-2"></i>Submit Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+        
+        <a href="#" class="decision-assistant-btn" title="Decision Assistant: 'Should I trust this course?'">
+            <i class="fas fa-magic"></i>
+        </a>
+        
+    </div>
+
+    <footer class="text-center py-4 mt-5">
+        <p><i class="fas fa-briefcase"></i> Looking for a job? Check out our <a href="#">Verified Career Guidance</a> page.</p>
+        <p class="text-muted"><small>Note for mobile: Use the QR scanner in our app to verify course flyers instantly!</small></p>
+    </footer>
+
+    <script>
+        // JS for Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+        });
+         document.getElementById("reportForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+     
+document.querySelector(".btn-gold").addEventListener("click", async () => {
+    const companyA = document.getElementById("companyA").value;
+    const companyB = document.getElementById("companyB").value;
+
+    if (!companyA || !companyB) {
+        alert("Please enter both company names.");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ company_a: companyA, company_b: companyB }),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            console.log("Verification Result:", result);
+            alert(`Trust Score: ${result.trust_score}\nVerdict: ${result.verdict}`);
+            // You can also dynamically update DOM elements here
+        } else {
+            alert("Error: " + result.error);
+        }
+
+    } catch (err) {
+        console.error("Fetch error:", err);
+        alert("Something went wrong. Check console.");
+    }
+});
+
+
+
+        const company1 = document.getElementById("company1").value;
+        const company2 = document.getElementById("company2").value;
+        const description = document.getElementById("description").value;
+        const file = document.getElementById("proof").files[0];
+
+        console.log("Reported Claim:");
+        console.log("Company 1:", company1);
+        console.log("Company 2:", company2);
+        console.log("Description:", description);
+        if (file) console.log("Uploaded File:", file.name);
+
+        // Reset form and close modal
+        this.reset();
+        const modal = bootstrap.Modal.getInstance(document.getElementById('reportModal'));
+        modal.hide();
+
+        // Optionally, show confirmation
+        alert("Report submitted successfully. Thank you!");
+    });
+    
+
+document.getElementById("verifyBtn").addEventListener("click", async () => {
+    const companyA = document.getElementById("companyA").value;
+    const companyB = document.getElementById("companyB").value;
+
+    if (!companyA || !companyB) {
+        alert("Please enter both company names.");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ company_a: companyA, company_b: companyB }),
+        });
+
+        const result = await response.json();
+        console.log("Result:", result);
+
+        // === Update Verification Status ===
+        const verdictBadge = document.querySelector(".badge");
+        verdictBadge.innerHTML = `<i class="fas fa-check-circle"></i> ${result.verdict}`;
+
+        // === Update Trust Score Pie ===
+        const meter = document.querySelector(".trust-meter");
+        const score = result.trust_score || 0;
+        meter.style.background = `conic-gradient(var(--verified-green) ${score}%, #343a40 0)`;
+        meter.innerHTML = `<strong style="color: var(--neon-gold); font-size: 2.5rem;">${score}</strong>`;
+
+        // === Update Source Links ===
+        const sourcesContainer = document.querySelector("ul.list-unstyled");
+        sourcesContainer.innerHTML = '';  // Clear existing
+
+        for (const [label, url] of Object.entries(result.sources)) {
+            const icon = label.includes("pdf") ? "fa-file-pdf" :
+                         label.includes("linkedin") ? "fa-linkedin" :
+                         "fa-link";
+            sourcesContainer.innerHTML += `
+                <li class="mb-2">
+                    <a href="${url}" target="_blank" class="btn btn-outline-info w-100 text-start">
+                        <i class="fas ${icon} me-2"></i> Source: ${label.replace('_', ' ')}
+                    </a>
+                </li>`;
+        }
+
+    } catch (err) {
+        console.error("Fetch error:", err);
+        alert("Something went wrong. Check console.");
+    }
+});
+
+
+
+    </script>
+</body>
+</html>

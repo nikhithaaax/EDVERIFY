@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdVerify - Stop Guessing. Start Verifying.</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --neon-gold: #FFD700;
+            --tech-blue: #00BFFF;
+            --verified-green: #28a745;
+            --base-bg-dark: #121828;
+            --card-bg-dark: #1a2238;
+            --base-bg-light: #f8f9fa;
+            --card-bg-light: #ffffff;
+            --bs-body-font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Base & Theme --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--base-bg-dark);
+            color: #e0e0e0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        [data-bs-theme="light"] body {
+            background-color: var(--base-bg-light);
+            color: #212529;
+        }
+        /* Fix for Contact Section in Light Theme */
+[data-bs-theme="light"] #contact .card {
+    background-color: var(--card-bg-light) !important;
+    color: #212529 !important;
+}
+
+[data-bs-theme="light"] #contact .form-control {
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid #ced4da;
+}
+
+[data-bs-theme="light"] #contact .form-label {
+    color: #212529;
+}
+
+[data-bs-theme="light"] #contact .btn {
+    color: #fff;
+    background-color: var(--tech-blue);
+    border: none;
+}
+
+[data-bs-theme="light"] #contact .btn:hover {
+    background-color: #0095dd;
+}
+[data-bs-theme="light"] #contact .section-title {
+    color: #ffffff !important;
+}
+
+
+        .section-padding {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--tech-blue);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(26, 34, 56, 0.85) !important;
+            backdrop-filter: blur(10px);
+            height: 80px; /* Increase height */
+            display: flex;
+            align-items: center; /* Vertically center content */
+            padding: 0 2rem; /* Optional: horizontal spacing */
+        }
+        .navbar .nav-link {
+            transition: color 0.2s ease;
+            font-size: 1.1rem; /* Optional: control link size */
+            padding: 0.5rem 1rem; /* Optional: spacing inside links */
+        }
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: var(--neon-gold) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(26, 34, 56, 0.8), rgba(18, 24, 40, 0.9)), 
+                        url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-size: cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .hero-section .lead {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 1.5rem auto 2.5rem auto;
+        }
+        .hero-section .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin: 0 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hero-section .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .btn-student { background-color: var(--tech-blue); color: white; }
+        .btn-org { background-color: var(--verified-green); color: white; }
+
+        /* --- Feature & How-it-works Cards --- */
+        .feature-card, .flow-card {
+            background-color: var(--card-bg-dark);
+            border: 1px solid #2a3659;
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        [data-bs-theme="light"] .feature-card, [data-bs-theme="light"] .flow-card {
+            background-color: var(--card-bg-light);
+            border: 1px solid #e9ecef;
+        }
+        .feature-card:hover, .flow-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 191, 255, 0.1);
+        }
+        .feature-icon {
+            font-size: 3rem; margin-bottom: 1.5rem; color: var(--tech-blue);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); }
+        }
+        .flow-card h5 { color: var(--neon-gold); }
+        .flow-card i { color: var(--tech-blue); }
+
+        /* --- Explore Claims Table --- */
+        .table-dark-custom {
+            background-color: var(--card-bg-dark);
+        }
+        [data-bs-theme="light"] .table-dark-custom {
+            background-color: var(--card-bg-light);
+        }
+        [data-bs-theme="light"] #explore .section-title {
+    color: #ffffff !important;
+}
+
+        .badge-verified { background-color: var(--verified-green); }
+        .badge-fake { background-color: var(--rejected-red, #dc3545); }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #0d121f; color: #aab2c7; padding: 50px 0 20px 0;
+        }
+        [data-bs-theme="light"] .footer { background-color: #343a40; }
+        .footer a { color: #aab2c7; text-decoration: none; transition: color 0.2s ease; }
+        .footer a:hover { color: var(--neon-gold); }
+        .social-icons a { font-size: 1.5rem; margin: 0 10px; }
+
+        /* --- Utility & Bonus --- */
+        .back-to-top, .chatbot-toggler {
+            position: fixed;
+            width: 50px; height: 50px;
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .back-to-top { bottom: 20px; right: 20px; background-color: var(--tech-blue); font-size: 1.5rem; display: none; }
+        .chatbot-toggler { bottom: 20px; left: 20px; background-color: var(--verified-green); font-size: 1.8rem; cursor: pointer; }
+.btn-toggle-switch {
+    background-color: #e0e0e0;
+    padding: 3px;
+    border-radius: 40px;
+    display: inline-flex;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+
+.toggle-btn {
+    border: none;
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 40px;
+    background-color: transparent;
+    color: #333;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    
+}
+#btnOrg:hover {
+    background-color: var(--verified-green);
+    color: #fff;
+}
+
+/* Active state */
+#btnOrg.active {
+    background-color: var(--verified-green);
+    color: #fff;
+}
+#btnOrg {
+    color: #333;
+}
+
+
+.toggle-btn.active {
+    background-color: var(--tech-blue);
+    color: #fff;
+}
+
+.toggle-btn:not(.active):hover {
+    background-color: #d3d3d3;
+    color: #000;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home"><i class="fas fa-shield-alt me-2"></i>EdVerify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#explore">Explore Claims</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="form-check form-switch me-3">
+                        <input class="form-check-input" type="checkbox" id="theme-toggle">
+                        <label class="form-check-label" for="theme-toggle"><i class="fas fa-sun"></i>/<i class="fas fa-moon"></i></label>
+                    </div>
+                    <a class="btn btn-outline-light btn-sm me-2" href="#">Login</a>
+                    <a class="btn btn-warning btn-sm" href="#">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <h1 class="display-3">Stop Guessing. Start Verifying.</h1>
+            <p class="lead">Know the truth behind every internship, certificate, or edtech claim.</p>
+        <div class="btn-toggle-switch mx-auto d-flex justify-content-center mb-4">
+    <button id="btnStudent" class="toggle-btn active">For Students</button>
+    <button id="btnOrg" class="toggle-btn active">For Organizations</button>
+</div>
+
+        </div>
+    </header>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="flow-card">
+                        <h5><i class="fas fa-user-graduate me-2"></i>Student Flow</h5>
+                        <p><strong>Search → Verify → View Score → Decide.</strong> A simple, four-step process to ensure your career choices are based on facts, not fiction.</p>
+                        <ol class="list-group list-group-flush">
+                           <li class="list-group-item bg-transparent border-secondary">1. Search for any two collaborating entities.</li>
+                           <li class="list-group-item bg-transparent border-secondary">2. Our AI cross-references public data and submitted proofs.</li>
+                           <li class="list-group-item bg-transparent border-secondary">3. Receive a clear Trust Score (0-100).</li>
+                           <li class="list-group-item bg-transparent border-secondary">4. Make an informed decision with confidence.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="flow-card">
+                        <h5><i class="fas fa-building me-2"></i>Organization Flow</h5>
+                        <p><strong>Upload → Review → Get Stamp → Build Trust.</strong> Showcase your authentic partnerships and enhance your reputation in the ecosystem.</p>
+                         <ol class="list-group list-group-flush">
+                           <li class="list-group-item bg-transparent border-secondary">1. Securely upload your partnership MoU.</li>
+                           <li class="list-group-item bg-transparent border-secondary">2. Our team performs AI and manual verification.</li>
+                           <li class="list-group-item bg-transparent border-secondary">3. Receive a digital "Verified by EdVerify" stamp.</li>
+                           <li class="list-group-item bg-transparent border-secondary">4. Embed the stamp on your site to build credibility.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-lg btn-student"><i class="fas fa-play-circle me-2"></i>Watch Video Explainer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Claims Section -->
+    <section id="explore" class="section-padding" style="background-color: var(--card-bg-dark);">
+        <div class="container">
+            <h2 class="section-title">Explore Claims</h2>
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-lg" placeholder="Search past verified or fake collaborations...">
+                        <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark-custom table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Collaboration</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Trust Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Google ↔️ IIT Bombay</td>
+                            <td>Internship</td>
+                            <td><span class="badge badge-verified">Verified</span></td>
+                            <td><strong class="text-success">95/100</strong></td>
+                            <td><a href="#" class="btn btn-sm btn-outline-info">View Proof</a></td>
+                        </tr>
+                        <tr>
+                            <td>FakeTech ↔️ Uni of Nowhere</td>
+                            <td>Certificate</td>
+                            <td><span class="badge badge-fake">Fake</span></td>
+                            <td><strong class="text-danger">12/100</strong></td>
+                            <td><a href="#" class="btn btn-sm btn-outline-warning">View Details</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h4>Our Mission</h4>
+                    <p>To build a transparent and trustworthy educational ecosystem by eradicating misinformation and empowering students and organizations with verifiable data. We believe every career decision should be made with clarity and confidence.</p>
+                    <blockquote class="blockquote fst-italic">"Trust is the foundation of progress. We're just laying the bricks."</blockquote>
+                    <footer class="blockquote-footer">The EdVerify Founders</footer>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://placehold.co/400x400/1a2238/00BFFF?text=EdVerify\nTeam" class="img-fluid rounded-circle" alt="EdVerify Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background-color: var(--card-bg-dark);">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card p-4" style="background-color: var(--base-bg-dark);">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="email">
+                            </div>
+                             <div class="mb-3">
+                                <label for="message" class="form-label">Message (Partnership Inquiry, Bug Report, etc.)</label>
+                                <textarea class="form-control" id="message" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>EdVerify</h5>
+                    <p>Building a transparent and trustworthy educational ecosystem.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#explore">Explore Claims</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Connect With Us</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color: #2a3659;">
+            <div class="text-center pt-3">
+                <p>&copy; 2025 EdVerify. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bonus: Back to Top & Chatbot -->
+    <a href="#home" class="back-to-top" id="back-to-top"><i class="fas fa-arrow-up"></i></a>
+    <div class="chatbot-toggler" title="Want help verifying something?"><i class="fas fa-comment-dots"></i></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+                document.documentElement.setAttribute('data-bs-theme', currentTheme === 'dark' ? 'light' : 'dark');
+            });
+
+            // Back to Top Button
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                backToTopButton.style.display = window.scrollY > 300 ? 'flex' : 'none';
+            });
+        });
+
+    const btnStudent = document.getElementById("btnStudent");
+    const btnOrg = document.getElementById("btnOrg");
+
+    btnStudent.addEventListener("click", () => {
+        btnStudent.classList.add("active");
+        btnOrg.classList.remove("active");
+
+        // Redirect to student.html
+        window.location.href = "student.html";
+    });
+
+    btnOrg.addEventListener("click", () => {
+        btnOrg.classList.add("active");
+        btnStudent.classList.remove("active");
+
+        // (Optional) Redirect to organization.html
+        window.location.href = "organization.html";
+    });
+
+
+
+
+    </script>
+</body>
+</html>
